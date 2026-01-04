@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/Application/">
+    <Project Path="ProntuarioEletronico/ProntuarioEletronico.Application.csproj" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="ProntuarioEletronico.Domain/ProntuarioEletronico.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/" />
+  <Folder Name="/Infrastructure/CrossCutting/">
+    <Project Path="ProntuarioEletronico.Infrastructure.CrossCuting/ProntuarioEletronico.Infrastructure.CrossCuting.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/Data/">
+    <Project Path="ProntuarioEletronico.Infrastructure.Data/ProntuarioEletronico.Infrastructure.Data.csproj" />
+  </Folder>
+  <Folder Name="/Service/">
+    <Project Path="ProntuarioEletronico.Service/ProntuarioEletronico.Service.csproj" />
+  </Folder>
+</Solution>

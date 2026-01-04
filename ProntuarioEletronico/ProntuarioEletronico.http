@@ -1,0 +1,6 @@
+@ProntuarioEletronico_HostAddress = http://localhost:5190
+
+GET {{ProntuarioEletronico_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
