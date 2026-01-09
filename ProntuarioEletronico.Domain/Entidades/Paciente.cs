@@ -13,7 +13,7 @@ namespace ProntuarioEletronico.Domain.Entidades
         public string Endereco { get; set; }
         public string Telefone {  get; set; }
         public string Email { get; set; }   
-        public ICollection<SessaoTerapia> SessaoTerapias { get; set; }
+        public ICollection<SessaoTerapia> SessoesTerapias { get; set; }
         public ICollection<AvaliacaoPsicologica> AvaliacoesPsicologicas { get; set; }
 
     }

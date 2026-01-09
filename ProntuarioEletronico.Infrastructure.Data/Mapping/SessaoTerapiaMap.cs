@@ -13,7 +13,7 @@ namespace ProntuarioEletronico.Infrastructure.Data.Mapping
     {
         public void Configure(EntityTypeBuilder<SessaoTerapia> builder)
         {
-            builder.ToTable("SessaoTerapias");
+            builder.ToTable("SessoesTerapias");
 
             builder.HasKey(s => s.Id);
 
@@ -24,7 +24,7 @@ namespace ProntuarioEletronico.Infrastructure.Data.Mapping
                .HasMaxLength(500);
 
             builder.HasOne(s => s.Paciente)
-               .WithMany(p => p.SessaoTerapias)
+               .WithMany(p => p.SessoesTerapias)
                .HasForeignKey(s => s.PacienteId);
 
         }

@@ -22,16 +22,22 @@ builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
 builder.Services.AddScoped(typeof(IBaseService<>), typeof(BaseService<>));
 builder.Services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
+
+
+
 builder.Services.AddScoped<SessaoTerapiaService>();
+builder.Services.AddScoped<AvaliacaoPsicologicaService>();
+
+
+
+builder.Services.AddScoped<IBaseRepository<Paciente>, BaseRepository<Paciente>>();
+builder.Services.AddScoped<IBaseRepository<SessaoTerapia>, BaseRepository<SessaoTerapia>>();
+builder.Services.AddScoped<IBaseRepository<AvaliacaoPsicologica>, BaseRepository<AvaliacaoPsicologica>>();
+
 
 builder.Services.AddDbContext<SqlServerContext>();
 
-// DI - Repository e Service
-builder.Services.AddScoped<IBaseRepository<Paciente>, BaseRepository<Paciente>>();
-builder.Services.AddScoped<IBaseService<Paciente>, BaseService<Paciente>>();
 
-builder.Services.AddScoped<IBaseRepository<SessaoTerapia>, BaseRepository<SessaoTerapia>>();
-builder.Services.AddScoped<IBaseService<SessaoTerapia>, BaseService<SessaoTerapia>>();
 
 var app = builder.Build();
 

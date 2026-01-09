@@ -18,7 +18,7 @@ namespace ProntuarioEletronico.Infrastructure.Data.Context
             //this.Database.EnsureCreated();
         }
         public DbSet<Paciente> Pacientes { get; set; }
-        public DbSet<SessaoTerapia> SessaoTerapias { get; set; }
+        public DbSet<SessaoTerapia> SessaoesTerapias { get; set; }
         public DbSet<AvaliacaoPsicologica> AvaliacoesPsicologicas { get; set; }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

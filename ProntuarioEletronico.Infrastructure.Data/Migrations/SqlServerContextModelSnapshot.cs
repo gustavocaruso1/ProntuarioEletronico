@@ -22,6 +22,32 @@ namespace ProntuarioEletronico.Infrastructure.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ProntuarioEletronico.Domain.Entidades.AvaliacaoPsicologica", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataAvaliacao")
+                        .HasColumnType("datetime");
+
+                    b.Property<string>("Observacoes")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("PacienteId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PacienteId");
+
+                    b.ToTable("AvaliacoesPsicologicas", (string)null);
+                });
+
             modelBuilder.Entity("ProntuarioEletronico.Domain.Entidades.Paciente", b =>
                 {
                     b.Property<int>("Id")
@@ -77,13 +103,24 @@ namespace ProntuarioEletronico.Infrastructure.Data.Migrations
 
                     b.HasIndex("PacienteId");
 
-                    b.ToTable("SessaoTerapias", (string)null);
+                    b.ToTable("SessoesTerapias", (string)null);
+                });
+
+            modelBuilder.Entity("ProntuarioEletronico.Domain.Entidades.AvaliacaoPsicologica", b =>
+                {
+                    b.HasOne("ProntuarioEletronico.Domain.Entidades.Paciente", "Paciente")
+                        .WithMany("AvaliacoesPsicologicas")
+                        .HasForeignKey("PacienteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Paciente");
                 });
 
             modelBuilder.Entity("ProntuarioEletronico.Domain.Entidades.SessaoTerapia", b =>
                 {
                     b.HasOne("ProntuarioEletronico.Domain.Entidades.Paciente", "Paciente")
-                        .WithMany("SessaoTerapias")
+                        .WithMany("SessoesTerapias")
                         .HasForeignKey("PacienteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -93,7 +130,9 @@ namespace ProntuarioEletronico.Infrastructure.Data.Migrations
 
             modelBuilder.Entity("ProntuarioEletronico.Domain.Entidades.Paciente", b =>
                 {
-                    b.Navigation("SessaoTerapias");
+                    b.Navigation("AvaliacoesPsicologicas");
+
+                    b.Navigation("SessoesTerapias");
                 });
 #pragma warning restore 612, 618
         }
